@@ -179,3 +179,8 @@ body.battling .popup.big { font-size: 50px; }
 .menu-home .menu-top {
   padding-right: max(14px, env(safe-area-inset-right));
 }
+
+/* 2026-12-20 TAGLINE-CLAMP-001: kit renders .menu-brand .tagline as -webkit-box with
+   -webkit-line-clamp:3; long <br>-separated chunks become over-wide centred flex items
+   clipped mid-word. Revert to normal block flow (harmless for short copy). */
+.menu-brand .tagline { display: block; -webkit-line-clamp: unset; overflow: visible; }
