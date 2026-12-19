@@ -126,7 +126,7 @@ export class ViewInput {
     const now = performance.now();
     if (this.mode === 'tap' && this.pts.size === 0) {
       this.mode = 'idle';
-      if (now >= this.suppressUntil && now - p.t0 <= TAP.maxMs) { this.stats.taps++; this.h.tap(e.clientX, e.clientY, e); }
+      if (now >= this.suppressUntil && now - p.t0 <= TAP.maxMs) { this.stats.taps++; if (this.h.tap) this.h.tap(e.clientX, e.clientY, e); }
       return;
     }
     if (this.mode === 'pinch' || this.mode === 'ignore-multi' || this.mode === 'orbit') this.suppressUntil = now + TAP.afterGestureMs;
