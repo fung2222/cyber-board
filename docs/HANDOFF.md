@@ -211,3 +211,15 @@ Built against **cyber-kit v0.3.19** (vendored), with i18n + endless helpers.
 ## Audio loudness + glow (cyber-kit v0.3.0, 2026-10-03)
 - Audio: kit loudness model (music ≈ −20 LUFS integrated, median SFX ≈ music level). This game: music 'chill', sfxTrimDb -3.5 in `js/audio.js`. Re-measure after changing sounds: `python3 ../cyber-kit/tests/loudness.py http://127.0.0.1:18940 <dir>:<AudioClass> --kit /cyber-kit` (see kit docs/API.md "Loudness"). Keep music −20 ± 1 LUFS and SFX/BGM 0 ± 2 dB.
 - Glow: `createStage` values are the HIGH look; default is LOW (crisp). Shared pref `localStorage cyber.glow`, `?glow=low|high`. Settings → GLOW (LOW · CRISP / HIGH). LOW also uses `glowLevels.low` (threshold 1.18) and `holo.js LOOK.crisp` (piece shells / rings / glyphs / board lines below the bloom threshold, less canvas blur, weaker board reflection, no fog on board + pieces) — effects and capture battles still bloom. Material changes apply on the next board build.
+
+## 2026-12-20 維護記錄 (Roy 授權大改 · Kimi 執行)
+
+本次為上架 Google Play 前嘅修復輪，重點：
+
+- **kit `input/view.js`**：補上 `if (this.h.tap)` 守衛 — 只註冊 swipe handler 嘅遊戲每次 tap 都會炸 `this.h.tap is not a function`。**canonical 修復喺 fung2222/cyber-kit**；各 repo vendored 副本已同步修，下次 kit sync 唔會再有問題（sync 會由 canonical 帶住正確版本）。
+- **kit hero tagline**：`-webkit-box` + `-webkit-line-clamp:3` 會將 `<br>` 之後嘅長句變成單條過闊 flex item（居中後兩邊裁切、見到「…」）。各 repo game.css 已加 `.menu-brand .tagline { display:block; -webkit-line-clamp:unset; overflow:visible; }` 覆寫。若要根治，日後喺 cyber-kit `ui/hud.css` 改。
+- **CSS cache-bust**：每次改 css 記住喺 index.html 推大 `game.css?v=`（同 `main.js?v=`），GitHub Pages 靠 query string 破 cache。
+- **測試方法**：`python3 -m http.server` 本地 serve + Playwright（Pixel 7 viewport, `--enable-unsafe-swiftshader` 走 Xvfb）截圖驗證；WebGL 喺 headless 直接開唔到，一定要 Xvfb。
+
+待跟進（未做）：Android 打包（全部遊戲都係 web only）、Play Billing、廣告聲明、mech 雷台 saucer/機甲 pixel 風格統一。
+- 本 repo：TAGLINE-CLAMP-001 + kit tap guard；css v0.3.17b。之前「畫面全黑冇字」係 GitHub Pages 一時 503，repo 本身冇事。
